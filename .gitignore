@@ -1,0 +1,4 @@
+autoencoder.exe
+*__pycache__*
+resources/GenoAnimated.mb
+*.pt
