@@ -4,6 +4,7 @@ import bvh
 import quat
 
 bvh_files = [
+    'Geno_bind.bvh',
     'ground1_subject1.bvh',
     'ground2_subject2.bvh',
     'kthstreet_gPO_sFM_cAll_d02_mPO_ch01_atombounce_001.bvh',

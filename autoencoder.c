@@ -1133,11 +1133,11 @@ int main(int argc, char **argv)
 {
     // Init Window
     
-    //const int screenWidth = 1280;
-    //const int screenHeight = 720;
+    const int screenWidth = 1280;
+    const int screenHeight = 720;
     
-    const int screenWidth = 640;
-    const int screenHeight = 360;
+    //const int screenWidth = 640;
+    //const int screenHeight = 360;
     
     SetConfigFlags(FLAG_VSYNC_HINT);
     InitWindow(screenWidth, screenHeight, "AutoEncoder");
@@ -1224,7 +1224,8 @@ int main(int argc, char **argv)
     
     // Animation
     
-    ModelTranforms genoAnimation = LoadModelTransforms("./resources/ground1_subject1_xforms.bin");
+    ModelTranforms genoAnimation = LoadModelTransforms("./resources/Geno_bind_xforms.bin");
+    //ModelTranforms genoAnimation = LoadModelTransforms("./resources/ground1_subject1_xforms.bin");
     ModelPose inputLocalPose = LoadModelPose(genoAnimation.boneCount);
     ModelPose inputGlobalPose = LoadModelPose(genoAnimation.boneCount);
     ModelPose reproLocalPose = LoadModelPose(genoAnimation.boneCount);
@@ -1239,10 +1240,10 @@ int main(int argc, char **argv)
     
     // Neural Network
     
-    //FeedForwardNetwork encoder = LoadFeedForwardNetwork("./resources/encoder_uniform.bin");
-    //FeedForwardNetwork decoder = LoadFeedForwardNetwork("./resources/decoder_uniform.bin");
-    FeedForwardNetwork encoder = LoadFeedForwardNetwork("./resources/encoder_fk.bin");
-    FeedForwardNetwork decoder = LoadFeedForwardNetwork("./resources/decoder_fk.bin");
+    FeedForwardNetwork encoder = LoadFeedForwardNetwork("./resources/encoder_uniform.bin");
+    FeedForwardNetwork decoder = LoadFeedForwardNetwork("./resources/decoder_uniform.bin");
+    //FeedForwardNetwork encoder = LoadFeedForwardNetwork("./resources/encoder_fk.bin");
+    //FeedForwardNetwork decoder = LoadFeedForwardNetwork("./resources/decoder_fk.bin");
     //FeedForwardNetwork encoder = LoadFeedForwardNetwork("./resources/encoder_lengths.bin");
     //FeedForwardNetwork decoder = LoadFeedForwardNetwork("./resources/decoder_lengths.bin");
     //FeedForwardNetwork encoder = LoadFeedForwardNetwork("./resources/encoder_cylinder.bin");
@@ -1363,10 +1364,6 @@ int main(int argc, char **argv)
         
         UpdateModelPose(genoModel, modelOnReproduction ? reproGlobalPose : inputGlobalPose);
         
-        //ModelTransformsSampleLinear(inputLocalPose, genoAnimation, animationTime, 1.0f / 60.0f);        
-        //ModelPoseForwardKinematics(inputGlobalPose, inputLocalPose, genoModel);
-        //UpdateModelPose(genoModel, inputGlobalPose);
-        
         // Shadow Light Tracks Character
         
         Vector3 hipPosition = reproGlobalPose.translations[0];
@@ -1378,8 +1375,8 @@ int main(int argc, char **argv)
         
         OrbitCameraUpdate(
             &camera,
-            // (Vector3){ hipPosition.x, 0.75f, hipPosition.z },
-            (Vector3){ hipPosition.x, 0.5f, hipPosition.z },
+            (Vector3){ hipPosition.x, 0.75f, hipPosition.z },
+            // (Vector3){ hipPosition.x, 0.5f, hipPosition.z },
             (IsKeyDown(KEY_LEFT_CONTROL) && IsMouseButtonDown(0)) ? GetMouseDelta().x : 0.0f,
             (IsKeyDown(KEY_LEFT_CONTROL) && IsMouseButtonDown(0)) ? GetMouseDelta().y : 0.0f,
             (IsKeyDown(KEY_LEFT_CONTROL) && IsMouseButtonDown(1)) ? GetMouseDelta().x : 0.0f,
@@ -1609,7 +1606,6 @@ int main(int argc, char **argv)
   
         rlEnableColorBlend();
         
-        /*
         GuiGroupBox((Rectangle){ 20, 10, 190, 180 }, "Camera");
 
         GuiLabel((Rectangle){ 30, 20, 150, 20 }, "Ctrl + Left Click - Rotate");
@@ -1620,30 +1616,30 @@ int main(int argc, char **argv)
         GuiLabel((Rectangle){ 30, 120, 150, 20 }, TextFormat("Azimuth: %5.3f", camera.azimuth));
         GuiLabel((Rectangle){ 30, 140, 150, 20 }, TextFormat("Altitude: %5.3f", camera.altitude));
         GuiLabel((Rectangle){ 30, 160, 150, 20 }, TextFormat("Distance: %5.3f", camera.distance));
-        */
         
         // Options
         
-        // float options_offset = 200;
-        float options_offset = 10;
+        float options_offset = 200;
         
-        /*
         GuiGroupBox((Rectangle){ 20, options_offset, 160, 170 }, "Options");
         GuiCheckBox((Rectangle){ 30, options_offset + 20, 20, 20 }, "Draw Cylinders", &draw_cylinders);
         GuiCheckBox((Rectangle){ 30, options_offset + 50, 20, 20 }, "Toggle Root Error", &root_error);
         GuiCheckBox((Rectangle){ 30, options_offset + 80, 20, 20 }, "Toggle Wrist Error", &wrist_error);
         GuiCheckBox((Rectangle){ 30, options_offset + 110, 20, 20 }, "Use AutoEncoder", &use_autoencoder);
         GuiCheckBox((Rectangle){ 30, options_offset + 140, 20, 20 }, "Mesh on Reproduction", &modelOnReproduction);
-        */
         
+        //float options_offset = 10;
+
         /*
         GuiGroupBox((Rectangle){ 20, options_offset, 160, 80 }, "Options");
         GuiCheckBox((Rectangle){ 30, options_offset + 20, 20, 20 }, "Toggle Root Error", &root_error);
         GuiCheckBox((Rectangle){ 30, options_offset + 50, 20, 20 }, "Toggle Wrist Error", &wrist_error);
         */
         
+        /*
         GuiGroupBox((Rectangle){ 20, options_offset, 160, 50 }, "Options");
         GuiCheckBox((Rectangle){ 30, options_offset + 20, 20, 20 }, "Mesh on Reproduction", &modelOnReproduction);
+        */
         
         // Time Slider
         
